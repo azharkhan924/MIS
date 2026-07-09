@@ -8,13 +8,13 @@ export function Sidebar({ role }: { role: Role }) {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#04122A] lg:flex border-r border-[#C89A2B]/20">
-      <div className="flex items-center gap-2.5 px-5 py-5 border-b border-[#C89A2B]/10">
-        <img src="/logo.png" alt="Minha International School" className="h-10 w-10 object-contain" />
+      <div className="flex items-center gap-3 px-5 py-5 border-b border-[#C89A2B]/10">
+        <img src="/logo.png" alt="Minha International School" className="h-12 w-12 object-contain" />
         <div className="flex flex-col">
-          <p className="font-[var(--font-accent)] text-xs font-bold leading-tight text-[#FFF9EF] tracking-wider uppercase">
+          <p className="font-[var(--font-accent)] text-sm font-bold leading-tight text-[#FFF9EF] tracking-wider uppercase">
             Minha
           </p>
-          <p className="text-[9px] font-medium tracking-wide text-[#E4C567] uppercase mt-0.5">
+          <p className="text-[10px] font-semibold tracking-wide text-[#E4C567] uppercase mt-0.5">
             International School
           </p>
           <p className="text-[8px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">{label}</p>
