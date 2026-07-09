@@ -57,19 +57,6 @@ export function LoginPage() {
         {/* Floating Particles in background */}
         <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#C89A2B_1px,transparent_1px)] [background-size:16px_16px]"></div>
 
-        {/* Top Header Logo */}
-        <div className="relative flex items-center gap-3.5">
-          <img src="/logo.png" alt="Minha International School" className="h-16 w-16 object-contain" />
-          <div className="flex flex-col">
-            <span className="font-[var(--font-accent)] text-lg font-bold leading-tight text-[#FFF9EF] tracking-widest uppercase">
-              Minha
-            </span>
-            <span className="text-xs font-semibold tracking-[0.2em] text-[#E4C567] uppercase mt-0.5">
-              International School
-            </span>
-          </div>
-        </div>
-
         {/* Centered Brand Presentation */}
         <div className="relative my-auto max-w-lg mx-auto py-12 text-center flex flex-col items-center">
           <img src="/logo.png" alt="Minha International School Logo" className="h-32 w-32 object-contain mb-5 drop-shadow-xl" />
