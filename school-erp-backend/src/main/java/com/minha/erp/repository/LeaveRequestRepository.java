@@ -1,0 +1,11 @@
+package com.minha.erp.repository;
+
+import com.minha.erp.entity.LeaveRequest;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.UUID;
+
+public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, UUID> {
+    List<LeaveRequest> findByTeacher_IdOrderByStartDateDesc(UUID teacherId);
+    List<LeaveRequest> findAllByOrderByStartDateDesc();
+}

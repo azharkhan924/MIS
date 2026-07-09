@@ -1,0 +1,8 @@
+.DS_Store
+*.zip
+node_modules/
+target/
+.idea/
+.vscode/
+.gemini/
+*.log

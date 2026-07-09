@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Marcellus&family=Jost:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-accent: 'Marcellus', serif;
+  --font-sans: 'Jost', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Neutrals aligned with Premium Landing Page */
+  --color-bg: #FFF9EF; /* Cream background */
+  --color-surface: #FFFFFF; /* White card surface */
+  --color-ink: #071D3A; /* Navy text */
+  --color-ink-muted: #5B6472; /* Slate gray */
+  --color-ink-faint: #9A7620; /* Gold-deep accent */
+  --color-border: #F5ECD8; /* Cream-dark borders */
+  --color-border-strong: #C89A2B; /* Gold borders */
+
+  /* Base accent */
+  --color-brand: #071D3A; /* Navy */
+  --color-brand-ink: #04122A; /* Deep Navy */
+
+  /* Role accents aligned to theme */
+  --color-admin: #071D3A; /* Navy primary */
+  --color-admin-soft: #FFF9EF;
+  --color-teacher: #C89A2B; /* Gold primary */
+  --color-teacher-soft: #FFF9EF;
+  --color-student: #0E2E56; /* Navy light */
+  --color-student-soft: #FFF9EF;
+  --color-parent: #9A7620; /* Gold deep */
+  --color-parent-soft: #FFF9EF;
+
+  /* Semantic */
+  --color-success: #C89A2B;
+  --color-warning: #9A7620;
+  --color-danger: #991B1B;
+  --color-info: #0E2E56;
+
+  --shadow-card: 0 10px 30px -15px rgba(7, 29, 58, 0.1), 0 1px 3px rgba(7, 29, 58, 0.05);
+  --shadow-pop: 0 20px 60px -20px rgba(7, 29, 58, 0.25);
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-border-strong);
+  color: var(--color-brand);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* Custom premium scrollbar thumb */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-border-strong), var(--color-ink-faint));
+  border-radius: 4px;
+}
+
+/* Notched "report-card tab" card corner — signature motif, used sparingly */
+.tab-notch {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
