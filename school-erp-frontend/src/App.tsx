@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from '@/hooks/useAuth'
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { LoginPage } from '@/pages/auth/LoginPage'
+import { LandingPage } from '@/pages/LandingPage'
 import { AdminDashboard } from '@/pages/admin/AdminDashboard'
 import { StudentManagementPage } from '@/pages/admin/StudentManagementPage'
 import { AdminAttendancePage } from '@/pages/admin/AdminAttendancePage'
@@ -49,11 +50,11 @@ import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import { NAV_BY_ROLE, homeForRole } from '@/utils/roleConfig'
 import type { Role } from '@/types'
 
-function RootRedirect() {
+function LoginPageRedirect() {
   const { user, loading } = useAuth()
   if (loading) return null
   if (user) return <Navigate to={homeForRole(user.role)} replace />
-  return <Navigate to="/login" replace />
+  return <LoginPage />
 }
 
 // Auto-generate ComingSoon routes for every nav item not explicitly implemented
@@ -122,8 +123,8 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          <Route path="/" element={<RootRedirect />} />
-          <Route path="/login" element={<LoginPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPageRedirect />} />
 
           <Route
             path="/admin"
@@ -209,7 +210,7 @@ export default function App() {
             {comingSoonRoutesFor('PARENT', parentPaths)}
           </Route>
 
-          <Route path="*" element={<RootRedirect />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>
