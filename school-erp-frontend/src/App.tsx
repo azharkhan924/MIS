@@ -39,6 +39,7 @@ import { StudentMarksPage } from '@/pages/student/StudentMarksPage'
 import { StudentHomeworkPage } from '@/pages/student/StudentHomeworkPage'
 import { StudentTimetablePage } from '@/pages/student/StudentTimetablePage'
 import { StudentCertificatesPage } from '@/pages/student/StudentCertificatesPage'
+import { StudentOnlineExamsPage } from '@/pages/student/StudentOnlineExamsPage'
 
 import { ParentDashboard } from '@/pages/parent/ParentDashboard'
 import { ParentAttendancePage } from '@/pages/parent/ParentAttendancePage'
@@ -107,6 +108,7 @@ export default function App() {
     '/student/homework',
     '/student/timetable',
     '/student/certificates',
+    '/student/online-exams',
   ]
 
   const parentPaths = [
@@ -189,6 +191,7 @@ export default function App() {
             <Route path="homework" element={<StudentHomeworkPage />} />
             <Route path="timetable" element={<StudentTimetablePage />} />
             <Route path="certificates" element={<StudentCertificatesPage />} />
+            <Route path="online-exams" element={<StudentOnlineExamsPage />} />
             {comingSoonRoutesFor('STUDENT', studentPaths)}
           </Route>
 

@@ -56,6 +56,7 @@ export const NAV_BY_ROLE: Record<Role, NavItem[]> = {
     { label: 'Marks', path: '/student/marks', icon: ClipboardCheck },
     { label: 'Homework', path: '/student/homework', icon: BookOpen },
     { label: 'Report Cards', path: '/student/report-cards', icon: FileText },
+    { label: 'Online Exams', path: '/student/online-exams', icon: ClipboardCheck },
     { label: 'Timetable', path: '/student/timetable', icon: CalendarDays },
     { label: 'Certificates', path: '/student/certificates', icon: Award },
     { label: 'Complaints', path: '/student/complaints', icon: MessageSquareWarning },

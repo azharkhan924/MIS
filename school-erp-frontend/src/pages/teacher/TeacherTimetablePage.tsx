@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { CalendarDays, Clock, MapPin, CalendarRange } from 'lucide-react'
-import { EmptyState } from '@/components/ui/Primitives'
+import { CalendarDays, Clock, MapPin, CalendarRange, Video, Mic, MicOff, VideoOff, Send } from 'lucide-react'
+import { EmptyState, Button } from '@/components/ui/Primitives'
+import { Modal } from '@/components/ui/Modal'
 import * as sectionService from '@/services/sectionService'
 import * as timetableService from '@/services/timetableService'
 import * as examService from '@/services/examService'
@@ -16,7 +17,7 @@ export function TeacherTimetablePage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-ink)]">School Timetables</h2>
-          <p className="text-sm text-[var(--color-ink-muted)]">Select class sections or examinations to inspect active weekly timetables.</p>
+          <p className="text-sm text-[var(--color-ink-muted)]">Select class sections or examinations to inspect weekly timetables and host virtual classrooms.</p>
         </div>
       </div>
 
@@ -55,6 +56,15 @@ export function TeacherTimetablePage() {
 
 function DailyTimetableContent() {
   const [sectionId, setSectionId] = useState('')
+  const [liveClassOpen, setLiveClassOpen] = useState(false)
+  const [activeClassSubject, setActiveClassSubject] = useState('')
+  const [videoActive, setVideoActive] = useState(true)
+  const [micActive, setMicActive] = useState(true)
+  const [chatMessage, setChatMessage] = useState('')
+  const [chats, setChats] = useState<string[]>([
+    'Teacher: Assalamu Alaikum students, welcome to today\'s session.',
+    'Mohammad Alfez: Walaikum Assalam, sir. I have opened the lecture slides.',
+  ])
 
   const { data: sections } = useQuery({
     queryKey: ['sections-for-timetable'],
@@ -109,6 +119,13 @@ function DailyTimetableContent() {
     return toMinutes(a) - toMinutes(b)
   })
 
+  function sendChat(e: React.FormEvent) {
+    e.preventDefault()
+    if (!chatMessage.trim()) return
+    setChats([...chats, `Teacher: ${chatMessage.trim()}`])
+    setChatMessage('')
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-white p-3 shadow-[var(--shadow-card)]">
@@ -155,14 +172,24 @@ function DailyTimetableContent() {
                     return (
                       <td key={day} className="px-3 py-3 border-r border-[var(--color-border)] last:border-r-0">
                         {entry ? (
-                          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 shadow-sm">
+                          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 shadow-sm">
                             <div className="font-semibold text-xs text-[var(--color-ink)]">{entry.subject}</div>
                             <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
                               <Clock size={10} /> {entry.time}
                             </div>
-                            <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
+                            <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)] mb-1">
                               <MapPin size={10} /> {entry.room}
                             </div>
+                            {/* Live video streaming broadcaster trigger */}
+                            <button
+                              onClick={() => {
+                                setActiveClassSubject(entry.subject)
+                                setLiveClassOpen(true)
+                              }}
+                              className="w-full mt-1.5 inline-flex items-center justify-center gap-1 py-1 rounded bg-[#9A7620] text-[10px] font-bold text-white uppercase tracking-wider hover:bg-[#C89A2B] hover:text-[#071D3A] transition"
+                            >
+                              <Video size={10} /> Start Live Stream
+                            </button>
                           </div>
                         ) : (
                           <div className="text-xs text-[var(--color-ink-faint)] italic text-center py-2">—</div>
@@ -176,6 +203,90 @@ function DailyTimetableContent() {
           </table>
         </div>
       </div>
+
+      {/* LIVE VIRTUAL CLASSROOM MODAL */}
+      {liveClassOpen && (
+        <Modal title={`Live Broadcast: ${activeClassSubject}`} onClose={() => setLiveClassOpen(false)}>
+          <div className="grid lg:grid-cols-3 gap-4 font-sans text-[var(--color-ink)] h-[420px]">
+            {/* Left Stream Screen */}
+            <div className="lg:col-span-2 rounded-xl bg-slate-950 border border-slate-800 relative flex flex-col justify-between overflow-hidden shadow-inner p-3 text-white">
+              {/* Top Row: subject and timer */}
+              <div className="flex justify-between items-center z-10">
+                <span className="bg-[#9A7620]/90 border border-[#C89A2B] text-[8px] font-bold px-2 py-0.5 rounded uppercase tracking-wider flex items-center gap-1 animate-pulse">
+                  ● BROADCASTING LIVE
+                </span>
+                <span className="text-[10px] font-mono text-slate-300">Duration: 14:20</span>
+              </div>
+
+              {/* Centered Board slides */}
+              <div className="my-auto text-center flex flex-col items-center py-6">
+                <div className="border border-dashed border-[#C89A2B]/40 rounded-xl bg-slate-900 px-6 py-8 max-w-sm">
+                  <h4 className="font-[var(--font-accent)] text-sm font-bold text-[#E4C567] tracking-wider uppercase mb-1">
+                    Lesson Board Slides
+                  </h4>
+                  <p className="text-xs text-slate-300 italic">"Chapter 4: Principles of Science &amp; Global Integrity"</p>
+                  <div className="h-px bg-slate-800 my-4"></div>
+                  <p className="text-[10px] text-slate-400 leading-relaxed">
+                    Host controls active: You can share slides, write on whiteboard, or view questions asked by students.
+                  </p>
+                </div>
+              </div>
+
+              {/* Bottom Stream controls */}
+              <div className="flex justify-between items-center bg-slate-900/80 backdrop-blur border border-slate-800 rounded-lg px-3 py-2 z-10">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setMicActive(!micActive)}
+                    className={`p-2 rounded-full transition ${
+                      micActive ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'
+                    }`}
+                  >
+                    {micActive ? <Mic size={14} /> : <MicOff size={14} />}
+                  </button>
+                  <button
+                    onClick={() => setVideoActive(!videoActive)}
+                    className={`p-2 rounded-full transition ${
+                      videoActive ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'
+                    }`}
+                  >
+                    {videoActive ? <Video size={14} /> : <VideoOff size={14} />}
+                  </button>
+                </div>
+                <div className="text-[10px] text-slate-400 font-mono">
+                  Broadcasting camera: ON
+                </div>
+              </div>
+            </div>
+
+            {/* Right Chat Box */}
+            <div className="border border-[var(--color-border)] rounded-xl flex flex-col justify-between overflow-hidden bg-slate-50">
+              <div className="bg-[#071D3A] text-white p-3 border-b text-[10px] font-bold uppercase tracking-wider">
+                Classroom Live Chat
+              </div>
+              {/* Message Log */}
+              <div className="flex-1 p-3 overflow-y-auto space-y-2 text-[10px] font-mono scrollbar-thin">
+                {chats.map((msg, index) => (
+                  <div key={index} className="bg-white border rounded-lg p-2 leading-relaxed shadow-sm">
+                    {msg}
+                  </div>
+                ))}
+              </div>
+              {/* Chat Input */}
+              <form onSubmit={sendChat} className="border-t p-2 flex gap-1 bg-white">
+                <input
+                  value={chatMessage}
+                  onChange={(e) => setChatMessage(e.target.value)}
+                  placeholder="Broadcast message..."
+                  className="flex-1 rounded border px-2 py-1.5 text-xs outline-none focus:border-[#071D3A]"
+                />
+                <button type="submit" className="bg-[#071D3A] text-white px-2.5 rounded hover:bg-[#C89A2B] hover:text-[#071D3A] transition">
+                  <Send size={12} />
+                </button>
+              </form>
+            </div>
+          </div>
+        </Modal>
+      )}
     </div>
   )
 }

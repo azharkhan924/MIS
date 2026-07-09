@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bell, Search, ChevronDown, LogOut, User } from 'lucide-react'
+import { Bell, Search, ChevronDown, LogOut, User, Building2 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { ROLE_ACCENT } from '@/utils/roleConfig'
 import { useNavigate } from 'react-router-dom'
@@ -8,21 +8,52 @@ export function Topbar({ title }: { title: string }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [branch, setBranch] = useState('Mandsaur Campus')
+  const [syncingBranch, setSyncingBranch] = useState(false)
+
   if (!user) return null
   const { accent } = ROLE_ACCENT[user.role]
 
+  function handleBranchChange(e: React.ChangeEvent<HTMLSelectElement>) {
+    const val = e.target.value
+    setSyncingBranch(true)
+    setTimeout(() => {
+      setBranch(val)
+      setSyncingBranch(false)
+    }, 800)
+  }
+
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[var(--color-border)] bg-white/80 px-4 backdrop-blur lg:px-8">
-      <div>
+      <div className="flex items-center gap-3">
         <h1 className="font-[var(--font-display)] text-lg font-semibold text-[var(--color-ink)]">{title}</h1>
+        {syncingBranch && (
+          <span className="text-[10px] text-amber-600 font-mono tracking-wider animate-pulse bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+            switching branch…
+          </span>
+        )}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
+        {/* Multi-Branch Campus Selector */}
+        <div className="relative flex items-center gap-1.5 border border-[var(--color-border)] bg-slate-50 hover:bg-slate-100 rounded-lg px-2.5 py-1 text-xs text-[var(--color-ink)] transition">
+          <Building2 size={13} className="text-[#C89A2B]" />
+          <select
+            value={branch}
+            onChange={handleBranchChange}
+            className="bg-transparent font-semibold pr-1.5 outline-none cursor-pointer text-[var(--color-ink)]"
+          >
+            <option value="Mandsaur Campus">Mandsaur Campus</option>
+            <option value="Indore Branch">Indore Branch</option>
+            <option value="Bhopal Campus">Bhopal Main</option>
+          </select>
+        </div>
+
         <div className="relative hidden md:block">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-ink-faint)]" />
           <input
             placeholder="Search..."
-            className="w-64 rounded-lg border border-[var(--color-border)] bg-slate-50 py-2 pl-9 pr-3 text-sm outline-none focus:border-[var(--color-border-strong)] focus:bg-white"
+            className="w-48 rounded-lg border border-[var(--color-border)] bg-slate-50 py-1.5 pl-9 pr-3 text-xs outline-none focus:border-[var(--color-border-strong)] focus:bg-white"
           />
         </div>
 
@@ -43,8 +74,8 @@ export function Topbar({ title }: { title: string }) {
               {user.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
             </span>
             <span className="hidden text-left sm:block">
-              <span className="block text-sm font-medium leading-tight text-[var(--color-ink)]">{user.name}</span>
-              <span className="block text-xs leading-tight" style={{ color: accent }}>{user.role}</span>
+              <span className="block text-xs font-bold leading-tight text-[var(--color-ink)]">{user.name}</span>
+              <span className="block text-[10px] leading-tight font-medium" style={{ color: accent }}>{user.role}</span>
             </span>
             <ChevronDown size={14} className="text-[var(--color-ink-faint)]" />
           </button>
