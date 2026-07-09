@@ -60,39 +60,44 @@ export function LoginPage() {
         <div className="relative flex items-center gap-3">
           <img src="/logo.png" alt="Minha International School" className="h-12 w-12 object-contain" />
           <div className="flex flex-col">
-            <span className="font-[var(--font-accent)] text-base font-semibold leading-tight text-[#FFF9EF] tracking-widest uppercase">
+            <span className="font-[var(--font-accent)] text-lg font-semibold leading-tight text-[#FFF9EF] tracking-widest uppercase">
               Minha
             </span>
-            <span className="text-[9px] font-medium tracking-[0.25em] text-[#C89A2B] uppercase">
+            <span className="text-xs font-medium tracking-[0.25em] text-[#E4C567] uppercase mt-0.5">
               International School
             </span>
           </div>
         </div>
 
-        {/* Centered Premium Visual Frame */}
-        <div className="relative my-6 max-w-sm mx-auto w-full">
-          <div className="relative rounded-2xl overflow-hidden border border-[#C89A2B]/40 p-2.5 bg-[#04122A] shadow-2xl">
-            <div className="relative rounded-xl overflow-hidden border border-[#FFF9EF]/10">
-              <img src="/hero-girl.jpg" alt="Student Life" className="w-full h-56 object-cover object-center" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04122A]/80 via-transparent to-transparent"></div>
-            </div>
-            {/* Elegant text banner inside the visual card */}
-            <div className="absolute bottom-6 left-6 right-6 text-left">
-              <span className="text-[10px] uppercase tracking-widest text-[#C89A2B] font-semibold">Academic Excellence</span>
-              <h3 className="font-[var(--font-display)] text-xl font-bold text-[#FFF9EF] mt-1 leading-snug">
-                Nurturing Leadership, Integrity & Global Vision
-              </h3>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative max-w-md">
+        {/* Centered Brand Description & Features List */}
+        <div className="relative my-auto max-w-md mx-auto py-12">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C89A2B]/15 border border-[#C89A2B]/30 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#E4C567] uppercase">
             <Sparkles size={11} /> Unified School ERP
           </span>
-          <h2 className="mt-4 font-[var(--font-display)] text-3xl font-semibold leading-tight text-[#FFF9EF]">
-            Empowering administrators, teachers, students & parents in one shared workspace.
+          <h2 className="mt-5 font-[var(--font-display)] text-4xl font-bold leading-tight text-[#FFF9EF]">
+            Nurturing Leadership, Integrity & Global Vision
           </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#FFF9EF]/80 font-light">
+            Empowering administrators, teachers, students & parents in one shared workspace. 
+            Roles are configured automatically for seamless management and communication.
+          </p>
+
+          <div className="mt-8 space-y-4">
+            <div className="flex items-start gap-3 bg-[#FFF9EF]/5 border border-[#FFF9EF]/10 rounded-xl p-4">
+              <span className="text-base">📅</span>
+              <div>
+                <h4 className="text-sm font-semibold text-[#FFF9EF]">Schedules & Timetables</h4>
+                <p className="text-xs text-[#FFF9EF]/75 mt-0.5">Real-time daily class planner and automated exam scheduler.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 bg-[#FFF9EF]/5 border border-[#FFF9EF]/10 rounded-xl p-4">
+              <span className="text-base">🖨️</span>
+              <div>
+                <h4 className="text-sm font-semibold text-[#FFF9EF]">Notice Board & PDF Prints</h4>
+                <p className="text-xs text-[#FFF9EF]/75 mt-0.5">One-click formatted exports with school letterhead for notice boards.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="relative flex gap-6 text-[#FFF9EF]/60 border-t border-[#FFF9EF]/10 pt-6">
@@ -112,10 +117,10 @@ export function LoginPage() {
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <img src="/logo.png" alt="Minha International School" className="h-10 w-10 object-contain" />
             <div className="flex flex-col">
-              <span className="font-[var(--font-accent)] text-sm font-semibold leading-tight text-[#071D3A] tracking-wider uppercase">
+              <span className="font-[var(--font-accent)] text-base font-semibold leading-tight text-[#071D3A] tracking-wider uppercase">
                 Minha
               </span>
-              <span className="text-[8px] font-medium tracking-widest text-[#9A7620] uppercase">
+              <span className="text-xs font-semibold tracking-wider text-[#9A7620] uppercase mt-0.5">
                 International School
               </span>
             </div>
