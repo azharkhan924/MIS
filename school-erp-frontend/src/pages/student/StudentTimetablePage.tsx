@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { CalendarDays, Clock, MapPin, CalendarRange, Video, MessageSquare, Mic, MicOff, VideoOff, Send } from 'lucide-react'
+import { CalendarDays, Clock, MapPin, CalendarRange, Video, Mic, MicOff, VideoOff, Send } from 'lucide-react'
 import { EmptyState, Button } from '@/components/ui/Primitives'
 import { Modal } from '@/components/ui/Modal'
 import * as studentService from '@/services/studentService'
@@ -66,8 +66,8 @@ function DailyTimetableContent({ profile }: { profile: any }) {
   const [micActive, setMicActive] = useState(false)
   const [chatMessage, setChatMessage] = useState('')
   const [chats, setChats] = useState<string[]>([
-    'Teacher: Assalamu Alaikum students, welcome to today\'s session.',
-    'Mohammad Alfez: Walaikum Assalam, sir. I have opened the lecture slides.',
+    "Teacher: Assalamu Alaikum students, welcome to today's session.",
+    "Mohammad Alfez: Walaikum Assalam, sir. I have opened the lecture slides.",
   ])
 
   const { data: sections } = useQuery({
@@ -117,72 +117,73 @@ function DailyTimetableContent({ profile }: { profile: any }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)]">
-      {isLoading && (
-        <div className="flex justify-center py-16">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
-        </div>
-      )}
+    <>
+      <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)]">
+        {isLoading && (
+          <div className="flex justify-center py-16">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
+          </div>
+        )}
 
-      {!isLoading && (!schedule || schedule.length === 0) ? (
-        <div className="p-6">
-          <EmptyState title="No classes scheduled yet" body="No classes are currently scheduled for your section." />
-        </div>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-[var(--color-border)] bg-slate-50 text-xs uppercase tracking-wide text-[var(--color-ink-faint)]">
-                <th className="px-4 py-3 font-medium min-w-[120px]">Time Slot</th>
-                {daysOfWeek.map((day) => (
-                  <th key={day} className="px-4 py-3 font-medium min-w-[150px]">{day}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--color-border)]">
-              {allTimeSlots.map((timeSlot) => (
-                <tr key={timeSlot} className="hover:bg-slate-50/50">
-                  <td className="px-4 py-4 font-mono text-xs font-semibold text-[var(--color-ink)] bg-slate-50/30 border-r border-[var(--color-border)]">
-                    {timeSlot}
-                  </td>
-                  {daysOfWeek.map((day) => {
-                    const entry = schedule?.find(
-                      (e) => e.dayOfWeek.toLowerCase() === day.toLowerCase() && e.time === timeSlot
-                    )
-
-                    return (
-                      <td key={day} className="px-3 py-3 border-r border-[var(--color-border)] last:border-r-0">
-                        {entry ? (
-                          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 shadow-sm">
-                            <div className="font-semibold text-xs text-[var(--color-ink)]">{entry.subject}</div>
-                            <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
-                              <Clock size={10} /> {entry.time}
-                            </div>
-                            <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)] mb-1">
-                              <MapPin size={10} /> {entry.room}
-                            </div>
-                            {/* Live video streaming simulation */}
-                            <button
-                              onClick={() => {
-                                setActiveClassSubject(entry.subject)
-                                setLiveClassOpen(true)
-                              }}
-                              className="w-full mt-1.5 inline-flex items-center justify-center gap-1 py-1 rounded bg-[#0E2E56] text-[10px] font-bold text-white uppercase tracking-wider hover:bg-[#C89A2B] hover:text-[#071D3A] transition"
-                            >
-                              <Video size={10} /> Join Live Class
-                            </button>
-                          </div>
-                        ) : (
-                          <div className="text-xs text-[var(--color-ink-faint)] italic text-center py-2">—</div>
-                        )}
-                      </td>
-                    )
-                  })}
+        {!isLoading && (!schedule || schedule.length === 0) ? (
+          <div className="p-6">
+            <EmptyState title="No classes scheduled yet" body="No classes are currently scheduled for your section." />
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--color-border)] bg-slate-50 text-xs uppercase tracking-wide text-[var(--color-ink-faint)]">
+                  <th className="px-4 py-3 font-medium min-w-[120px]">Time Slot</th>
+                  {daysOfWeek.map((day) => (
+                    <th key={day} className="px-4 py-3 font-medium min-w-[150px]">{day}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-[var(--color-border)]">
+                {allTimeSlots.map((timeSlot) => (
+                  <tr key={timeSlot} className="hover:bg-slate-50/50">
+                    <td className="px-4 py-4 font-mono text-xs font-semibold text-[var(--color-ink)] bg-slate-50/30 border-r border-[var(--color-border)]">
+                      {timeSlot}
+                    </td>
+                    {daysOfWeek.map((day) => {
+                      const entry = schedule?.find(
+                        (e) => e.dayOfWeek.toLowerCase() === day.toLowerCase() && e.time === timeSlot
+                      )
+
+                      return (
+                        <td key={day} className="px-3 py-3 border-r border-[var(--color-border)] last:border-r-0">
+                          {entry ? (
+                            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 shadow-sm">
+                              <div className="font-semibold text-xs text-[var(--color-ink)]">{entry.subject}</div>
+                              <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
+                                <Clock size={10} /> {entry.time}
+                              </div>
+                              <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)] mb-1">
+                                <MapPin size={10} /> {entry.room}
+                              </div>
+                              <button
+                                onClick={() => {
+                                  setActiveClassSubject(entry.subject)
+                                  setLiveClassOpen(true)
+                                }}
+                                className="w-full mt-1.5 inline-flex items-center justify-center gap-1 py-1 rounded bg-[#0E2E56] text-[10px] font-bold text-white uppercase tracking-wider hover:bg-[#C89A2B] hover:text-[#071D3A] transition"
+                              >
+                                <Video size={10} /> Join Live Class
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="text-xs text-[var(--color-ink-faint)] italic text-center py-2">—</div>
+                          )}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* LIVE VIRTUAL CLASSROOM MODAL */}
@@ -191,7 +192,6 @@ function DailyTimetableContent({ profile }: { profile: any }) {
           <div className="grid lg:grid-cols-3 gap-4 font-sans text-[var(--color-ink)] h-[420px]">
             {/* Left Stream Screen */}
             <div className="lg:col-span-2 rounded-xl bg-slate-950 border border-slate-800 relative flex flex-col justify-between overflow-hidden shadow-inner p-3 text-white">
-              {/* Top Row: subject and timer */}
               <div className="flex justify-between items-center z-10">
                 <span className="bg-rose-600/90 border border-rose-500 text-[8px] font-bold px-2 py-0.5 rounded uppercase tracking-wider animate-pulse flex items-center gap-1">
                   ● LIVE
@@ -199,7 +199,6 @@ function DailyTimetableContent({ profile }: { profile: any }) {
                 <span className="text-[10px] font-mono text-slate-300">Elapsed: 14:20</span>
               </div>
 
-              {/* Centered Board slides */}
               <div className="my-auto text-center flex flex-col items-center py-6">
                 <div className="border border-dashed border-[#C89A2B]/40 rounded-xl bg-slate-900 px-6 py-8 max-w-sm">
                   <h4 className="font-[var(--font-accent)] text-sm font-bold text-[#E4C567] tracking-wider uppercase mb-1">
@@ -213,7 +212,6 @@ function DailyTimetableContent({ profile }: { profile: any }) {
                 </div>
               </div>
 
-              {/* Bottom Stream controls */}
               <div className="flex justify-between items-center bg-slate-900/80 backdrop-blur border border-slate-800 rounded-lg px-3 py-2 z-10">
                 <div className="flex items-center gap-2">
                   <button
@@ -244,7 +242,6 @@ function DailyTimetableContent({ profile }: { profile: any }) {
               <div className="bg-[#071D3A] text-white p-3 border-b text-[10px] font-bold uppercase tracking-wider">
                 Classroom Live Chat
               </div>
-              {/* Message Log */}
               <div className="flex-1 p-3 overflow-y-auto space-y-2 text-[10px] font-mono scrollbar-thin">
                 {chats.map((msg, index) => (
                   <div key={index} className="bg-white border rounded-lg p-2 leading-relaxed shadow-sm">
@@ -252,7 +249,6 @@ function DailyTimetableContent({ profile }: { profile: any }) {
                   </div>
                 ))}
               </div>
-              {/* Chat Input */}
               <form onSubmit={sendChat} className="border-t p-2 flex gap-1 bg-white">
                 <input
                   value={chatMessage}
@@ -268,7 +264,7 @@ function DailyTimetableContent({ profile }: { profile: any }) {
           </div>
         </Modal>
       )}
-    </div>
+    </>
   )
 }
 
