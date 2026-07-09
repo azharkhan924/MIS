@@ -28,6 +28,8 @@ public class DataSeeder implements CommandLineRunner {
     private final TransportRouteRepository transportRouteRepository;
     private final LeaveRequestRepository leaveRequestRepository;
     private final SystemSettingRepository systemSettingRepository;
+    private final StudentRepository studentRepository;
+    private final ParentRepository parentRepository;
 
     public DataSeeder(
         UserRepository userRepository,
@@ -44,7 +46,9 @@ public class DataSeeder implements CommandLineRunner {
         BookRepository bookRepository,
         TransportRouteRepository transportRouteRepository,
         LeaveRequestRepository leaveRequestRepository,
-        SystemSettingRepository systemSettingRepository
+        SystemSettingRepository systemSettingRepository,
+        StudentRepository studentRepository,
+        ParentRepository parentRepository
     ) {
         this.userRepository = userRepository;
         this.teacherRepository = teacherRepository;
@@ -61,6 +65,8 @@ public class DataSeeder implements CommandLineRunner {
         this.transportRouteRepository = transportRouteRepository;
         this.leaveRequestRepository = leaveRequestRepository;
         this.systemSettingRepository = systemSettingRepository;
+        this.studentRepository = studentRepository;
+        this.parentRepository = parentRepository;
     }
 
     @Override
@@ -89,6 +95,23 @@ public class DataSeeder implements CommandLineRunner {
         Teacher teacher = teacherRepository.save(new Teacher(teacherUser, "MIS-EMP-0001", "Mathematics", "+91 9876500001"));
         grade9SectionB.setClassTeacher(teacher);
         sectionRepository.save(grade9SectionB);
+
+        // --- Student ---
+        User studentUser = new User("student", "ahmed.khan@minhaschool.edu", passwordEncoder.encode("student123"), "Ahmed Khan", Role.STUDENT);
+        userRepository.save(studentUser);
+        Student student = new Student("MIS-STU-0014", "Ahmed Khan", Gender.MALE, LocalDate.of(2010, 5, 15), "ahmed.khan@minhaschool.edu", "Shalimar Colony, Mandsaur", "Imran Khan", "+91 7470724809", grade9SectionB, LocalDate.now().minusYears(2));
+        student.setUser(studentUser);
+        studentRepository.save(student);
+
+        // --- Parent (Guardian) ---
+        User parentUser = new User("parent", "imran.khan@gmail.com", passwordEncoder.encode("parent123"), "Imran Khan", Role.PARENT);
+        userRepository.save(parentUser);
+        Parent parent = new Parent(parentUser, "+91 7470724809");
+        parentRepository.save(parent);
+
+        // Link student and parent
+        student.getGuardians().add(parent);
+        studentRepository.save(student);
 
         // --- Subjects ---
         List<Subject> subjects = List.of(

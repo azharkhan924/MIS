@@ -166,23 +166,9 @@ export function TimetableManagerPage() {
 
   const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 
-  const standardTimeSlots = [
-    '08:30 AM',
-    '09:30 AM',
-    '10:30 AM',
-    '11:30 AM',
-    '12:30 PM',
-    '01:30 PM',
-  ]
-
-  const uniqueScheduleTimes = Array.from(new Set(
+  const allTimeSlots = Array.from(new Set(
     ((dailySchedule ?? []) as any[]).map((e) => e.time)
-  ))
-
-  const allTimeSlots = Array.from(new Set([
-    ...standardTimeSlots,
-    ...uniqueScheduleTimes
-  ])).sort((a, b) => {
+  )).sort((a, b) => {
     const toMinutes = (timeStr: string) => {
       const match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i)
       if (!match) {
@@ -409,80 +395,86 @@ export function TimetableManagerPage() {
               </div>
             )}
 
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-[var(--color-border)] bg-slate-50 text-xs uppercase tracking-wide text-[var(--color-ink-faint)]">
-                    <th className="px-4 py-3 font-medium min-w-[120px]">Time Slot</th>
-                    {daysOfWeek.map((day) => (
-                      <th key={day} className="px-4 py-3 font-medium min-w-[150px]">{day}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--color-border)]">
-                  {allTimeSlots.map((timeSlot) => (
-                    <tr key={timeSlot} className="hover:bg-slate-50/50">
-                      <td className="px-4 py-4 font-mono text-xs font-semibold text-[var(--color-ink)] bg-slate-50/30 border-r border-[var(--color-border)]">
-                        {timeSlot}
-                      </td>
-                      {daysOfWeek.map((day) => {
-                        const entry = dailySchedule?.find(
-                          (e) => e.dayOfWeek.toLowerCase() === day.toLowerCase() && e.time === timeSlot
-                        )
-
-                        return (
-                          <td key={day} className="px-3 py-3 relative border-r border-[var(--color-border)] last:border-r-0">
-                            {entry ? (
-                              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 relative group shadow-sm transition-all hover:shadow-md hover:border-slate-300">
-                                <div className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 flex items-center gap-1 bg-white border border-slate-200 rounded p-0.5 shadow-sm transition-opacity">
-                                  <button
-                                    onClick={() => handleEditCell(entry)}
-                                    className="text-slate-500 hover:text-slate-700 p-0.5 rounded hover:bg-slate-100"
-                                    title="Edit entry"
-                                  >
-                                    <Pencil size={11} />
-                                  </button>
-                                  <button
-                                    onClick={() => {
-                                      if (confirm(`Delete class entry for "${entry.subject}" on ${day} at ${timeSlot}?`)) {
-                                        deleteDailyMutation.mutate(entry.id)
-                                      }
-                                    }}
-                                    className="text-rose-500 hover:text-rose-700 p-0.5 rounded hover:bg-rose-50"
-                                    title="Delete entry"
-                                  >
-                                    <Trash2 size={11} />
-                                  </button>
-                                </div>
-                                <div className="font-semibold text-xs text-[var(--color-ink)] pr-8">{entry.subject}</div>
-                                {entry.teacherName && (
-                                  <div className="text-[10px] text-indigo-600 font-semibold flex items-center gap-1">
-                                    <span>👨‍🏫</span> <span>{entry.teacherName}</span>
-                                  </div>
-                                )}
-                                <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
-                                  <Clock size={10} /> {entry.time}
-                                </div>
-                                <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
-                                  <MapPin size={10} /> {entry.room}
-                                </div>
-                              </div>
-                            ) : (
-                              <button
-                                onClick={() => handleAddCell(day, timeSlot)}
-                                className="w-full py-3.5 border border-dashed border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center gap-1 text-xs text-slate-400 hover:text-slate-600 transition-all opacity-20 hover:opacity-100"
-                              >
-                                <Plus size={12} /> Add
-                              </button>
-                            )}
-                          </td>
-                        )
-                      })}
+            {!dailyLoading && (!dailySchedule || dailySchedule.length === 0) ? (
+              <div className="p-6">
+                <EmptyState title="No classes scheduled yet" body="Click the 'Add Class Entry' button above to schedule your first class for this section." />
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--color-border)] bg-slate-50 text-xs uppercase tracking-wide text-[var(--color-ink-faint)]">
+                      <th className="px-4 py-3 font-medium min-w-[120px]">Time Slot</th>
+                      {daysOfWeek.map((day) => (
+                        <th key={day} className="px-4 py-3 font-medium min-w-[150px]">{day}</th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--color-border)]">
+                    {allTimeSlots.map((timeSlot) => (
+                      <tr key={timeSlot} className="hover:bg-slate-50/50">
+                        <td className="px-4 py-4 font-mono text-xs font-semibold text-[var(--color-ink)] bg-slate-50/30 border-r border-[var(--color-border)]">
+                          {timeSlot}
+                        </td>
+                        {daysOfWeek.map((day) => {
+                          const entry = dailySchedule?.find(
+                            (e) => e.dayOfWeek.toLowerCase() === day.toLowerCase() && e.time === timeSlot
+                          )
+
+                          return (
+                            <td key={day} className="px-3 py-3 relative border-r border-[var(--color-border)] last:border-r-0">
+                              {entry ? (
+                                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 relative group shadow-sm transition-all hover:shadow-md hover:border-slate-300">
+                                  <div className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 flex items-center gap-1 bg-white border border-slate-200 rounded p-0.5 shadow-sm transition-opacity">
+                                    <button
+                                      onClick={() => handleEditCell(entry)}
+                                      className="text-slate-500 hover:text-slate-700 p-0.5 rounded hover:bg-slate-100"
+                                      title="Edit entry"
+                                    >
+                                      <Pencil size={11} />
+                                    </button>
+                                    <button
+                                      onClick={() => {
+                                        if (confirm(`Delete class entry for "${entry.subject}" on ${day} at ${timeSlot}?`)) {
+                                          deleteDailyMutation.mutate(entry.id)
+                                        }
+                                      }}
+                                      className="text-rose-500 hover:text-rose-700 p-0.5 rounded hover:bg-rose-50"
+                                      title="Delete entry"
+                                    >
+                                      <Trash2 size={11} />
+                                    </button>
+                                  </div>
+                                  <div className="font-semibold text-xs text-[var(--color-ink)] pr-8">{entry.subject}</div>
+                                  {entry.teacherName && (
+                                    <div className="text-[10px] text-indigo-600 font-semibold flex items-center gap-1">
+                                      <span>👨‍🏫</span> <span>{entry.teacherName}</span>
+                                    </div>
+                                  )}
+                                  <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
+                                    <Clock size={10} /> {entry.time}
+                                  </div>
+                                  <div className="flex items-center gap-1 text-[10px] text-[var(--color-ink-muted)]">
+                                    <MapPin size={10} /> {entry.room}
+                                  </div>
+                                </div>
+                              ) : (
+                                <button
+                                  onClick={() => handleAddCell(day, timeSlot)}
+                                  className="w-full py-3.5 border border-dashed border-slate-200 rounded-lg hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center gap-1 text-xs text-slate-400 hover:text-slate-600 transition-all opacity-20 hover:opacity-100"
+                                >
+                                  <Plus size={12} /> Add
+                                </button>
+                              )}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
       ) : (

@@ -86,23 +86,9 @@ function DailyTimetableContent() {
 
   const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 
-  const standardTimeSlots = [
-    '08:30 AM',
-    '09:30 AM',
-    '10:30 AM',
-    '11:30 AM',
-    '12:30 PM',
-    '01:30 PM',
-  ]
-
-  const uniqueScheduleTimes = Array.from(new Set(
+  const allTimeSlots = Array.from(new Set(
     ((schedule ?? []) as any[]).map((e) => e.time)
-  ))
-
-  const allTimeSlots = Array.from(new Set([
-    ...standardTimeSlots,
-    ...uniqueScheduleTimes
-  ])).sort((a, b) => {
+  )).sort((a, b) => {
     const toMinutes = (timeStr: string) => {
       const match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i)
       if (!match) {
@@ -148,7 +134,12 @@ function DailyTimetableContent() {
           </div>
         )}
 
-        <div className="overflow-x-auto">
+        {!isLoading && (!schedule || schedule.length === 0) ? (
+          <div className="p-6">
+            <EmptyState title="No classes scheduled yet" body="No classes are currently scheduled for this section." />
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--color-border)] bg-slate-50 text-xs uppercase tracking-wide text-[var(--color-ink-faint)]">

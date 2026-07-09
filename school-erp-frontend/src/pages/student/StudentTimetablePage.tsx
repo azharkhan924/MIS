@@ -90,23 +90,9 @@ function DailyTimetableContent({ profile }: { profile: any }) {
 
   const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 
-  const standardTimeSlots = [
-    '08:30 AM',
-    '09:30 AM',
-    '10:30 AM',
-    '11:30 AM',
-    '12:30 PM',
-    '01:30 PM',
-  ]
-
-  const uniqueScheduleTimes = Array.from(new Set(
+  const allTimeSlots = Array.from(new Set(
     ((schedule ?? []) as any[]).map((e) => e.time)
-  ))
-
-  const allTimeSlots = Array.from(new Set([
-    ...standardTimeSlots,
-    ...uniqueScheduleTimes
-  ])).sort((a, b) => {
+  )).sort((a, b) => {
     const toMinutes = (timeStr: string) => {
       const match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i)
       if (!match) {
@@ -131,14 +117,18 @@ function DailyTimetableContent({ profile }: { profile: any }) {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)]">
-        {isLoading && (
-          <div className="flex justify-center py-16">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
-          </div>
-        )}
+    <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)]">
+      {isLoading && (
+        <div className="flex justify-center py-16">
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
+        </div>
+      )}
 
+      {!isLoading && (!schedule || schedule.length === 0) ? (
+        <div className="p-6">
+          <EmptyState title="No classes scheduled yet" body="No classes are currently scheduled for your section." />
+        </div>
+      ) : (
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
